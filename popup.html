@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NotebookLM to Notion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 NotebookLM → Notion</h1>
+      <!-- Tab Navigation at top -->
+      <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="main-tab">📝 Sélection</button>
+        <button class="tab-btn" data-tab="settings-tab">⚙️ Paramètres</button>
+      </nav>
+    </header>
+
+    <!-- Main Content Tab -->
+    <div id="main-tab" class="tab-content active">
+      <div class="section">
+        <label for="page-selector">Page Notion Cible :</label>
+        <select id="page-selector"
+          style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-secondary);">
+          <option value="" disabled selected>Choisir une page...</option>
+        </select>
+        <small><a href="#" id="manage-pages-link">Gérer les pages</a></small>
+      </div>
+
+      <div class="section">
+        <label for="preview">Texte sélectionné :</label>
+        <div id="preview" class="preview-box">
+          <p class="placeholder">Sélectionnez du texte dans NotebookLM puis cliquez sur Rafraîchir...</p>
+        </div>
+
+        <!-- NEW: Captured Sources Feedback -->
+        <label for="source-history">Sources Capturées (mémoire) :</label>
+        <div id="source-history" class="source-history-box">
+          <em class="placeholder">Aucune source capturée par survol.</em>
+        </div>
+
+        <button id="refresh-btn" class="btn btn-secondary">🔄 Rafraîchir la sélection</button>
+      </div>
+
+      <div class="section">
+        <label for="tags-input">Tags (appuyez Entrée pour ajouter) :</label>
+        <input type="text" id="tags-input" placeholder="recherche, thèse, géopolitique...">
+        <div id="tags-display" class="tags-container"></div>
+      </div>
+
+      <div class="section">
+        <label for="page-title">Titre de la note (optionnel) :</label>
+        <input type="text" id="page-title" placeholder="Auto: horodatage + première ligne">
+      </div>
+
+      <button id="send-btn" class="btn btn-primary" disabled>
+        📤 Envoyer à Notion
+      </button>
+
+      <div id="status" class="status hidden"></div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div id="settings-tab" class="tab-content">
+      <div class="section">
+        <label for="notion-token">Token d'intégration Notion :</label>
+        <input type="password" id="notion-token" placeholder="secret_...">
+        <small>Créer sur <a href="https://www.notion.so/my-integrations"
+            target="_blank">notion.so/my-integrations</a></small>
+      </div>
+
+      <div class="section">
+        <label>Pages Favorites :</label>
+        <div id="pages-list" class="pages-list-box">
+          <!-- Dynamic list injected here -->
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 8px;">
+          <input type="text" id="new-page-name" placeholder="Nom (ex: Thèse)" style="flex:1">
+          <input type="text" id="new-page-id" placeholder="ID Notion" style="flex:2">
+          <button id="add-page-btn" class="btn btn-secondary" style="width: auto;">+</button>
+        </div>
+        <small style="color: var(--text-secondary)">Ajoutez l'ID de la page parente où créer les sous-pages.</small>
+      </div>
+
+      <div id="settings-status" class="status hidden"></div>
+      <button id="save-settings-btn" class="btn btn-primary" style="display:none">Enregistrer</button>
+      <div class="help-box">
+        <strong>📖 Comment obtenir l'ID :</strong>
+        <ol>
+          <li>Ouvrez votre page Notion</li>
+          <li>Cliquez "Partager" → "Copier le lien"</li>
+          <li>L'URL ressemble à : notion.so/Nom-Page-<strong>abc123...</strong></li>
+          <li>Copiez les 32 caractères à la fin</li>
+        </ol>
+      </div>
+
+      <button id="save-settings-btn" class="btn btn-primary">💾 Sauvegarder</button>
+      <div id="settings-status" class="status hidden"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

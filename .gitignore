@@ -1,0 +1,20 @@
+# Notion Integration Logs
+*.log
+npm-debug.log*
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Dependencies (if any added later)
+node_modules/
+.env
+
+# Editor
+.vscode/
+.idea/
+
+# Extension builds
+dist/
+*.zip
+*.crx
