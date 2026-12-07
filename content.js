@@ -12,9 +12,15 @@
   function cleanTooltipText(text) {
     if (!text || text.length < 10) return null;
     let lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-    const garbageRegex = /^(delete|keep_pin|copy_all|thumb_up|thumb_down|more_vert|Enregistrer dans|Les réponses|Guide sur)/i;
+    const garbageRegex = /^(delete|keep_pin|copy_all|thumb_up|thumb_down|more_vert|more_horiz|View source|Voir la source|Enregistrer dans|Les réponses|Guide sur)/i;
     lines = lines.filter(l => !garbageRegex.test(l));
     if (lines.length === 0) return null;
+
+    // Safety net: if the title and quote were glued together ("Doc.pdfUsing the..."), split after the file extension
+    if (lines.length >= 1) {
+      const glued = lines[0].match(/^(.+?\.(?:pdf|docx?|txt|md|epub|pptx?|xlsx?|csv))(?=\S)(.+)$/i);
+      if (glued) lines.splice(0, 1, glued[1], glued[2]);
+    }
 
     let title = null, quote = null;
     if (lines.length > 1) {
@@ -51,7 +57,8 @@
     mutations.forEach(mutation => {
       mutation.addedNodes.forEach(node => {
         if (node.nodeType === Node.ELEMENT_NODE) {
-          const text = node.textContent?.trim();
+          // innerText keeps line breaks between block elements, so the title and the quote stay separate
+          const text = (node.innerText || node.textContent)?.trim();
           if (text && text.length > 20) {
             const isOverlay = node.matches('.cdk-overlay-pane, .mat-mdc-tooltip-surface, [class*="overlay"], [class*="popup"], [class*="tooltip"]');
             const hasOverlayChild = node.querySelector?.('.cdk-overlay-pane, [class*="tooltip"]');
@@ -91,6 +98,16 @@
     // We look for elements with single number text.
     const citations = [];
 
+    // Remove Material icon ligatures (e.g. "more_horiz") that get copied as text
+    const ICON_NAMES = /^(more_horiz|more_vert|keep_pin|content_copy|copy_all|thumb_up|thumb_down|delete|expand_more|expand_less|arrow_forward|close|add)$/;
+    fragment.querySelectorAll('*').forEach(el => {
+      const t = el.textContent?.trim();
+      const cls = typeof el.className === 'string' ? el.className : '';
+      if (el.children.length === 0 && t && (ICON_NAMES.test(t) || (/icon|symbol/i.test(cls) && /^[a-z]+(_[a-z]+)*$/.test(t)))) {
+        el.remove();
+      }
+    });
+
     // Helper to walk tree
     const walker = document.createTreeWalker(fragment, NodeFilter.SHOW_ELEMENT);
     const nodesToReplace = [];
@@ -116,7 +133,7 @@
     });
 
     return {
-      text: fragment.textContent || "", // Now contains [1], [2] etc
+      text: (fragment.textContent || "").replace(/\b(more_horiz|more_vert|keep_pin|content_copy|copy_all|thumb_up|thumb_down)\b/g, '').replace(/[ \t]{2,}/g, ' ').trim(), // Now contains [1], [2] etc
       citations: citations.sort((a, b) => a - b)
     };
   }

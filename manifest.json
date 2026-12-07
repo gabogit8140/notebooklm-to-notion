@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "NotebookLM to Notion",
-  "version": "1.2.0",
-  "description": "Capture selected text from NotebookLM, replace citations with document titles, and send to Notion",
+  "name": "Gemini Notebook to Notion",
+  "version": "1.3.1",
+  "description": "Capture selected text from Gemini Notebook (formerly NotebookLM), replace citations with document titles, and send to Notion",
   "permissions": [
     "activeTab",
     "scripting",
@@ -10,6 +10,7 @@
   ],
   "host_permissions": [
     "https://notebooklm.google.com/*",
+    "https://notebook.google.com/*",
     "https://api.notion.com/*"
   ],
   "action": {
@@ -23,7 +24,8 @@
   "content_scripts": [
     {
       "matches": [
-        "https://notebooklm.google.com/*"
+        "https://notebooklm.google.com/*",
+        "https://notebook.google.com/*"
       ],
       "js": [
         "content.js"
