@@ -240,7 +240,7 @@ function renderCapturedSources() {
 }
 
 async function findNotebookLMTab() {
-    const tabs = await chrome.tabs.query({ url: "*://notebooklm.google.com/*" });
+    const tabs = await chrome.tabs.query({ url: ["*://notebook.google.com/*", "*://notebooklm.google.com/*"] });
     return tabs.length > 0 ? (tabs.find(t => t.active) || tabs[0]) : null;
 }
 
@@ -249,7 +249,7 @@ async function refreshSelection() {
     elements.refreshBtn.textContent = '⏳ Loading...';
     try {
         const tab = await findNotebookLMTab();
-        if (!tab) { elements.preview.innerHTML = '<p class="placeholder">⚠️ NotebookLM introuvable.</p>'; currentData = null; updateSendButton(); return; }
+        if (!tab) { elements.preview.innerHTML = '<p class="placeholder">⚠️ Gemini Notebook introuvable.</p>'; currentData = null; updateSendButton(); return; }
 
         try { await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] }); } catch (e) { }
 

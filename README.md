@@ -1,10 +1,10 @@
-# NotebookLM to Notion - Chrome Extension
+# Gemini Notebook (formerly NotebookLM) to Notion - Chrome Extension
 
 Capture selected text from NotebookLM, automatically replace citation numbers with document titles, add tags, and send to Notion as sub-pages.
 
 ## Features
 
-- 📝 **Text Capture**: Select text with citations like `[1]`, `[2]` in NotebookLM
+- 📝 **Text Capture**: Select text with citations like `[1]`, `[2]` in Gemini Notebook
 - 🔄 **Citation Replacement**: Automatically replaces `[x]` with actual document titles
 - 🏷️ **Tag Support**: Add custom tags to organize your notes
 - 📤 **Notion Integration**: Creates sub-pages with timestamps inside your parent page
@@ -16,7 +16,7 @@ Capture selected text from NotebookLM, automatically replace citation numbers wi
 1. Open Chrome and navigate to `chrome://extensions/`
 2. Enable **Developer mode** (toggle in top right)
 3. Click **Load unpacked**
-4. Select this folder: `NtbkLM to Notion`
+4. Select this folder: `notebooklm-to-notion`
 5. Pin the extension to your toolbar
 
 ### 2. Set Up Notion Integration
@@ -45,7 +45,7 @@ Capture selected text from NotebookLM, automatically replace citation numbers wi
 
 ## Usage
 
-1. Open [notebooklm.google.com](https://notebooklm.google.com)
+1. Open [notebook.google.com](https://notebook.google.com) (formerly notebooklm.google.com)
 2. Load sources and start a conversation
 3. Select text containing citations (e.g., "According to the research [1]...")
 4. Click the extension icon
@@ -60,7 +60,7 @@ Notes are created as sub-pages with format: **DD/MM/YYYY HH:MM - Your Title**
 
 | Issue | Solution |
 |-------|----------|
-| "Please open NotebookLM first" | Make sure NotebookLM is the active tab |
+| "Please open Gemini Notebook first" | Make sure Gemini Notebook is the active tab |
 | "Invalid Notion token" | Regenerate your integration token |
 | "Parent page not found" | Verify Page ID and ensure integration has access |
 | "Access denied" | Share your page with the integration |
@@ -68,7 +68,7 @@ Notes are created as sub-pages with format: **DD/MM/YYYY HH:MM - Your Title**
 ## File Structure
 
 ```
-NtbkLM to Notion/
+notebooklm-to-notion/
 ├── manifest.json      # Extension configuration
 ├── popup.html         # Popup UI
 ├── popup.js           # Popup logic
